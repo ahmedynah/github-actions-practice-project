@@ -9,4 +9,6 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Output Issue Details
-      run: echo "${{github.event}}"
+      env:
+        GITHUB_EVENT: ${{ toJson(github.event) }}
+      run: jq '.' <<< "$GITHUB_EVENT"
