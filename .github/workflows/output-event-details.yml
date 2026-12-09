@@ -1,0 +1,12 @@
+name: Output Issue Event Details Workflow
+run-name: Output Issue Event Details Run
+on: [issues]
+jobs:
+  output-issue-details:
+    name: output-issue-details
+    runs-on: ubuntu-slim
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Output Issue Details
+      run: echo "${{github.event}}"
