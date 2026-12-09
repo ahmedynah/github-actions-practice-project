@@ -1,0 +1,28 @@
+name: lint-test-and-deploy-workflow
+on: push
+jobs:
+  deploy-job:
+    name: Lint, Test, and Deploy Job
+    runs-on: ubuntu-slim
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Setup Nodejs
+      uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+    - name: Install Node.js dependencies
+      run: npm ci
+
+    - name: Lint
+      run: npm lint
+    
+    - name: Build Artifact
+      run: npm build
+    
+    - name: Mock Deploy
+      run: echo "Deployed"
+    
