@@ -1,4 +1,4 @@
-name: lint-test-and-deploy-workflow
+run-name: lint-test-and-deploy-workflow
 on: push
 jobs:
   deploy-job:
