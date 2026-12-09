@@ -1,5 +1,6 @@
+name: lint-test-and-deploy
 run-name: lint-test-and-deploy-workflow
-on: push
+on: [push]
 jobs:
   deploy-job:
     name: Lint, Test, and Deploy Job
@@ -11,17 +12,20 @@ jobs:
 
     - name: Setup Nodejs
       uses: actions/setup-node@v7
-        with:
-          node-version: 24
+      with:
+        node-version: 24
 
     - name: Install Node.js dependencies
       run: npm ci
 
     - name: Lint
-      run: npm lint
+      run: npm run lint --fix
     
     - name: Build Artifact
-      run: npm build
+      run: npm run build
+
+    - name: Test
+      run: npm run test
     
     - name: Mock Deploy
       run: echo "Deployed"
